@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<SleepAcceleratorStacks_SettingsCategory>Sleep Accelerator Stacks</SleepAcceleratorStacks_SettingsCategory>
+	<SleepAcceleratorStacks_MaxPerBed>Ускорителей сна на кровать: {0}</SleepAcceleratorStacks_MaxPerBed>
+	<SleepAcceleratorStacks_Unlimited>без ограничений</SleepAcceleratorStacks_Unlimited>
+	<SleepAcceleratorStacks_MaxPerBedNote>Каждый подключённый и запитанный ускоритель сна добавляет свой бонус к кровати. Ускорители по-прежнему нужно ставить вплотную к изголовью кровати, лицом к нему.</SleepAcceleratorStacks_MaxPerBedNote>
+</LanguageData>

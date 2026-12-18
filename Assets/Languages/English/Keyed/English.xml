@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<SleepAcceleratorStacks_SettingsCategory>Sleep Accelerator Stacks</SleepAcceleratorStacks_SettingsCategory>
+	<SleepAcceleratorStacks_MaxPerBed>Sleep accelerators per bed: {0}</SleepAcceleratorStacks_MaxPerBed>
+	<SleepAcceleratorStacks_Unlimited>unlimited</SleepAcceleratorStacks_Unlimited>
+	<SleepAcceleratorStacks_MaxPerBedNote>Each linked, powered sleep accelerator adds its bonus to the bed. Accelerators still have to be placed next to and facing the head of the bed.</SleepAcceleratorStacks_MaxPerBedNote>
+</LanguageData>
