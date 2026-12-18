@@ -10,6 +10,6 @@ public static class HarmonyPatcher
 
     public static void Apply()
     {
-        WallMountedFunctionFurniturePatch.Apply(Harmony);
+        FacilityLimitPatch.Apply(Harmony);
     }
 }

@@ -11,12 +11,6 @@ public static class Diagnostics
     public static void LogLimitApplied(ThingDef def, int oldMax, int newMax) =>
         Log.Message($"{Tag} {def.defName} ({def.modContentPack?.PackageId ?? "unknown mod"}): maxSimultaneous {oldMax} -> {newMax}");
 
-    public static void LogCompatibilityApplied(string target) =>
-        Log.Message($"{Tag} Compatibility patch applied: {target}");
-
-    public static void LogCompatibilityFailed(string target, string reason) =>
-        Log.Warning($"{Tag} Compatibility patch for {target} not applied: {reason}. Its own per-bed limit may still apply.");
-
     public static void LogNoDefsFound() =>
         Log.Warning($"{Tag} No sleep accelerator def found (is Royalty or a mod adding one active?). The mod does nothing.");
 

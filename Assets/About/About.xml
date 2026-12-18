@@ -19,7 +19,6 @@
 	</modDependencies>
 	<loadAfter>
 		<li>brrainz.harmony</li>
-		<li>wallmounted.functionfurniture</li>
 	</loadAfter>
 	<description>Makes it so that sleep accelerators stack their effect.</description>
 </ModMetaData>

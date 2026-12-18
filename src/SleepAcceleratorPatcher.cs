@@ -14,6 +14,7 @@ public static class SleepAcceleratorPatcher
     /// </summary>
     public static void ApplyOnStartup()
     {
+        SleepAcceleratorDefs.Initialize();
         if (!SleepAcceleratorDefs.All.Any())
         {
             Diagnostics.LogNoDefsFound();
