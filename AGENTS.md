@@ -41,14 +41,17 @@ rim-mod-tool verify -c Debug             # validate the debug build instead
 rim-mod-tool package --build             # build Release and package a universal zip
 rim-mod-tool update                      # update SDK/tool pins to latest NuGet versions
 rim-mod-tool update --check              # fail when pins are out of date
+rim-mod-tool version patch               # tag HEAD with the next vX.Y.Z (or minor, major, X.Y.Z) and push the tag
+rim-mod-tool publish --change-note TEXT  # build, verify, and upload to the Steam Workshop
+rim-mod-tool publish --dry-run           # show what would be uploaded, without contacting Steam
 ```
 
 Direct project builds:
 
 ```powershell
-dotnet build src/ExampleMod.csproj
-dotnet build src/ExampleMod.csproj -c 1.6_DEBUG
-dotnet build ExampleMod.slnx -c 1.7_DEBUG
+dotnet build src/SleepAcceleratorStacks.csproj
+dotnet build src/SleepAcceleratorStacks.csproj -c 1.6_DEBUG
+dotnet build SleepAcceleratorStacks.slnx -c 1.7_DEBUG
 ```
 
 ## Source of truth
@@ -66,8 +69,9 @@ The tool regenerates:
 - `Generated/Versions.g.props`
 - `Generated/VersionSelection.g.props`
 - `Assets/LoadFolders.xml`
-- `Assets/About/About.xml` `supportedVersions`, and `packageId` from `<PackageId>` in `src/ExampleMod.csproj`
-- `ExampleMod.slnx` configurations
+- `Assets/About/About.xml` `supportedVersions`, and `packageId` from `<PackageId>` in `src/SleepAcceleratorStacks.csproj`
+- `Assets/About/About.xml` `description`, from the `DESCRIPTION` section of `README.md` (edit the README, not `About.xml`)
+- `SleepAcceleratorStacks.slnx` configurations
 - the version table in `README.md`
 
 Do not edit generated files by hand. Remove a version by deleting its
@@ -79,15 +83,29 @@ Add a version with:
 rim-mod-tool add-version --version 1.8 --ref-package 1.8.5033
 ```
 
+## Versioning and releases
+
+- The mod version comes from the nearest `vX.Y.Z` git tag (`1.2.1-dev.3` three commits after
+  `v1.2.0`, `0.0.0-dev` without tags). Never write a version into the project files.
+- Release with `rim-mod-tool version patch|minor|major|X.Y.Z`: it checks the version is above
+  the latest tag (the remote's included), tags `HEAD`, and pushes the tag, which makes CI
+  attach the mod zip to a GitHub release.
+- `rim-mod-tool publish` uploads to the Steam Workshop and refuses untagged builds unless
+  `--force`. The first run (`--create`) writes `Assets/About/PublishedFileId.txt`, which must be
+  committed. The Workshop description comes from the `DESCRIPTION` section of `README.md`.
+- Tagging, pushing, and publishing are visible to others: only run `version` or `publish` when
+  asked to. Use `publish --dry-run` to check a release.
+
 ## Layout
 
 - `src/` — C# project and source.
 - `src/Properties/` — launch settings.
 - `Assets/` — game-facing XML, `About`, languages, and `LoadFolders.xml`.
 - `Generated/` — generated version metadata.
-- `build/ExampleMod/` — packaged, game-ready output.
+- `build/SleepAcceleratorStacks/` — packaged, game-ready output.
 - `LocalPaths.props` — local machine paths, generated and git-ignored.
 - `versions.json` — supported game versions.
+- `Assets/About/PublishedFileId.txt` — Steam Workshop item id, once published.
 
 ## Version-specific code
 
@@ -105,6 +123,14 @@ Use generated symbols, not configuration names:
 
 Available: `RW_1_3` … `RW_1_7`, `RW_1_3_OR_GREATER` … `RW_1_7_OR_GREATER`,
 and `DEBUG` for `_DEBUG` configurations.
+
+## Translations
+
+Keyed strings live in `Assets/Languages/<Language>/Keyed/*.xml`; English is the reference.
+When you add, rename, or remove a key, make the same change in every language folder under
+`Assets/Languages/` (and any version-specific `Assets/<version>/Languages/`), translating the
+text rather than copying the English. `rim-mod-tool verify` warns when a language's keys
+differ from English; resolve those warnings before considering a change complete.
 
 ## Notes
 
